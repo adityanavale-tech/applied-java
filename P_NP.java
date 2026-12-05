@@ -3,33 +3,30 @@ public class P_NP {
         Kattio io = new Kattio();
 
         int cases = io.nextInt();
+        //Num of caseds
         String input;
-        int check = 0;
         String requiredOutput;
-        input = io.nextLine(); //p
-        requiredOutput = io.nextLine(); //NP
-        char[] array1 = input.toCharArray();
-        char[] array2 = requiredOutput.toCharArray();
-        if(input.length() <= 2 && requiredOutput.length()<=2){
-            io.print("NO");
-        }
-
-        for(int i = 0; i < cases; i++){
-            input = io.nextLine();
-            requiredOutput = io.nextLine();
-            array1 = input.toCharArray();
-            array2 = requiredOutput.toCharArray();
-
-                //CHECKING LOGIC:
-                for(int j = 0; j < array2.length;j++){
-                    if(array1[j] == array2[j]){
-                        check++;
-                    }
-                    if(check == array2.length){
-                        io.print("YES");
-                    }
-                }
+        //Real
+        for(int i = 0; i < cases;i++){
+            input = io.nextLine(); //P
+            requiredOutput = io.nextLine(); //NP
+            // char[] array1 = input.toCharArray();
+            // char[] array2 = requiredOutput.toCharArray();
+            // char[] array1Changed = new char[array2.length];
+            long PS = input.chars().filter(ch -> ch == 'P').count();
+            long PS2 = requiredOutput.chars().filter(ch -> ch == 'P').count();
+            if(PS == PS2){
+                io.print("YES");
+            }else{
+                io.print("NO");
             }
-        io.flush();
+            if(input.indexOf('P') == -1 && requiredOutput.indexOf('P') == -1){
+                io.print("NO");
+            }
+            if(requiredOutput.indexOf('P') < requiredOutput.indexOf('N')){
+                io.print("NO");
+            }
         }
+        io.flush();
     }
+}
